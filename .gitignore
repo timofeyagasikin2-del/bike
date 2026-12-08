@@ -1,0 +1,4 @@
+node_modules/
+.env
+data/rentals.json
+.DS_Store
