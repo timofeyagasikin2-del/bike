@@ -73,72 +73,72 @@
   <div id="result"></div>
 
   <script>
-    async function loadBikes() {
-      const res = await fetch('/bikes');
-      const bikes = await res.json();
-      const tbody = document.querySelector('#bikes-table tbody');
-      const select = document.getElementById('bikeId');
-      tbody.innerHTML = '';
-      select.innerHTML = '<option disabled selected>Выберите велосипед</option>';
+  async function loadBikes() {
+    const res = await fetch('/bikes');
+    const bikes = await res.json();
+    const tbody = document.querySelector('#bikes-table tbody');
+    const select = document.getElementById('bikeId');
+    tbody.innerHTML = '';
+    select.innerHTML = '<option disabled selected>Выберите велосипед</option>';
 
-      bikes.forEach(bike => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>\${bike.id}</td>
-          <td>\${bike.name}</td>
-          <td>\${bike.type}</td>
-          <td class="price">\${bike.pricePerHour} ₽</td>
-          <td>\${bike.isFree ? 'Свободен' : 'Занят'}</td>
-        `;
-        tbody.appendChild(tr);
+    bikes.forEach(bike => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${bike.id}</td>
+        <td>${bike.name}</td>
+        <td>${bike.type}</td>
+        <td class="price">${bike.pricePerHour} ₽</td>
+        <td>${bike.isFree ? 'Свободен' : 'Занят'}</td>
+      `;
+      tbody.appendChild(tr);
 
-        const option = document.createElement('option');
-        option.value = bike.id;
-        option.textContent = `${bike.name} (${bike.isFree ? 'свободен' : 'занят'})`;
-        select.appendChild(option);
-      });
-    }
-
-    document.getElementById('rental-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const resultDiv = document.getElementById('result');
-      resultDiv.textContent = 'Отправка...';
-
-      const data = {
-        customerName: document.getElementById('customerName').value,
-        bikeId: Number(document.getElementById('bikeId').value),
-        hourCount: Number(document.getElementById('hourCount').value),
-        isWeekend: document.getElementById('isWeekend').value === 'true',
-        needsHelmet: document.getElementById('needsHelmet').value === 'true',
-      };
-
-      try {
-        const res = await fetch('/rentals', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
-        });
-        const body = await res.json();
-
-        if (!res.ok) {
-          resultDiv.innerHTML = `<p class="error">Ошибка: \${body.message || 'Неизвестная ошибка'}</p>`;
-          return;
-        }
-
-        resultDiv.innerHTML = `
-          <p>Заявка оформлена!</p>
-          <p>Клиент: \${body.customerName}</p>
-          <p>Велосипед: \${body.bikeName}</p>
-          <p>Часы: \${body.hourCount}</p>
-          <p class="price">Итого: \${body.totalPrice} ₽</p>
-        `;
-        loadBikes();
-      } catch (err) {
-        resultDiv.innerHTML = `<p class="error">Ошибка сети: \${err.message}</p>`;
-      }
+      const option = document.createElement('option');
+      option.value = bike.id;
+      option.textContent = `${bike.name} (${bike.isFree ? 'свободен' : 'занят'})`;
+      select.appendChild(option);
     });
+  }
 
-    loadBikes();
-  </script>
+  document.getElementById('rental-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const resultDiv = document.getElementById('result');
+    resultDiv.textContent = 'Отправка...';
+
+    const data = {
+      customerName: document.getElementById('customerName').value,
+      bikeId: Number(document.getElementById('bikeId').value),
+      hourCount: Number(document.getElementById('hourCount').value),
+      isWeekend: document.getElementById('isWeekend').value === 'true',
+      needsHelmet: document.getElementById('needsHelmet').value === 'true',
+    };
+
+    try {
+      const res = await fetch('/rentals', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const body = await res.json();
+
+      if (!res.ok) {
+        resultDiv.innerHTML = `<p class="error">Ошибка: ${body.message || 'Неизвестная ошибка'}</p>`;
+        return;
+      }
+
+      resultDiv.innerHTML = `
+        <p>Заявка оформлена!</p>
+        <p>Клиент: ${body.customerName}</p>
+        <p>Велосипед: ${body.bikeName}</p>
+        <p>Часы: ${body.hourCount}</p>
+        <p class="price">Итого: ${body.totalPrice} ₽</p>
+      `;
+      loadBikes();
+    } catch (err) {
+      resultDiv.innerHTML = `<p class="error">Ошибка сети: ${err.message}</p>`;
+    }
+  });
+
+  loadBikes();
+</script>
 </body>
 </html>
