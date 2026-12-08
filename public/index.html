@@ -1,17 +1,144 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Мой Node.js Сервер</title>
+  <meta charset="UTF-8" />
+  <title>Прокат велосипедов «Педаль»</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    h1, h2 { color: #333; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+    th { background: #f5f5f5; }
+    .price { font-weight: bold; color: #006600; }
+    .error { color: #b00020; }
+    form { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem; }
+    label { display: block; margin-bottom: 0.3rem; }
+    input, select { padding: 0.5rem; }
+    button { padding: 0.7rem 1.5rem; background: #006600; color: white; border: none; cursor: pointer; }
+    button:hover { background: #004d00; }
+    #result { margin-top: 1.5rem; }
+  </style>
 </head>
 <body>
-    <h1>Добро пожаловать на мой простой сервер!</h1>
-    
-    <h2>Посмотрите на картинку:</h2>
-    <!-- Обращаемся к нашему серверу за изображением -->
-    <img alt="Пример изображения" id="019ed997-1dbc-71dd-b640-eaa294f69cfd">
-    
-    <h2>Получите данные в формате JSON:</h2>
-    <a href="/data">Кликните здесь для получения данных</a>
+  <h1>Прокат велосипедов «Педаль»</h1>
+  <p>Выберите велосипед и оформите заявку прямо на сайте.</p>
+
+  <h2>Доступные велосипеды</h2>
+  <table id="bikes-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Тип</th>
+        <th>Цена/час</th>
+        <th>Статус</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Оформить заявку</h2>
+  <form id="rental-form">
+    <div>
+      <label for="customerName">Имя клиента (≥2 символа)</label>
+      <input type="text" id="customerName" required minlength="2" />
+    </div>
+    <div>
+      <label for="bikeId">Велосипед</label>
+      <select id="bikeId" required></select>
+    </div>
+    <div>
+      <label for="hourCount">Часы (1–8)</label>
+      <input type="number" id="hourCount" min="1" max="8" required />
+    </div>
+    <div>
+      <label for="isWeekend">Выходной (+100 ₽)</label>
+      <select id="isWeekend">
+        <option value="false">Будний</option>
+        <option value="true">Выходной</option>
+      </select>
+    </div>
+    <div>
+      <label for="needsHelmet">Шлем (+50 ₽)</label>
+      <select id="needsHelmet">
+        <option value="false">Нет</option>
+        <option value="true">Да</option>
+      </select>
+    </div>
+    <div style="grid-column: span 2;">
+      <button type="submit">Оформить заявку</button>
+    </div>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    async function loadBikes() {
+      const res = await fetch('/bikes');
+      const bikes = await res.json();
+      const tbody = document.querySelector('#bikes-table tbody');
+      const select = document.getElementById('bikeId');
+      tbody.innerHTML = '';
+      select.innerHTML = '<option disabled selected>Выберите велосипед</option>';
+
+      bikes.forEach(bike => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>\${bike.id}</td>
+          <td>\${bike.name}</td>
+          <td>\${bike.type}</td>
+          <td class="price">\${bike.pricePerHour} ₽</td>
+          <td>\${bike.isFree ? 'Свободен' : 'Занят'}</td>
+        `;
+        tbody.appendChild(tr);
+
+        const option = document.createElement('option');
+        option.value = bike.id;
+        option.textContent = `${bike.name} (${bike.isFree ? 'свободен' : 'занят'})`;
+        select.appendChild(option);
+      });
+    }
+
+    document.getElementById('rental-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const resultDiv = document.getElementById('result');
+      resultDiv.textContent = 'Отправка...';
+
+      const data = {
+        customerName: document.getElementById('customerName').value,
+        bikeId: Number(document.getElementById('bikeId').value),
+        hourCount: Number(document.getElementById('hourCount').value),
+        isWeekend: document.getElementById('isWeekend').value === 'true',
+        needsHelmet: document.getElementById('needsHelmet').value === 'true',
+      };
+
+      try {
+        const res = await fetch('/rentals', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const body = await res.json();
+
+        if (!res.ok) {
+          resultDiv.innerHTML = `<p class="error">Ошибка: \${body.message || 'Неизвестная ошибка'}</p>`;
+          return;
+        }
+
+        resultDiv.innerHTML = `
+          <p>Заявка оформлена!</p>
+          <p>Клиент: \${body.customerName}</p>
+          <p>Велосипед: \${body.bikeName}</p>
+          <p>Часы: \${body.hourCount}</p>
+          <p class="price">Итого: \${body.totalPrice} ₽</p>
+        `;
+        loadBikes();
+      } catch (err) {
+        resultDiv.innerHTML = `<p class="error">Ошибка сети: \${err.message}</p>`;
+      }
+    });
+
+    loadBikes();
+  </script>
 </body>
 </html>
