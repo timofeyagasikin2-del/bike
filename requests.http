@@ -1,0 +1,80 @@
+### POST /rentals: Ольга, bikeId 1, 3 часа, будни, без шлема
+POST http://localhost:3000/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Ольга",
+  "bikeId": 1,
+  "hourCount": 3,
+  "isWeekend": false,
+  "needsHelmet": false
+}
+
+### Тот же запрос ещё раз (должна быть ошибка «Велосипед уже занят»)
+POST http://localhost:3000/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Ольга",
+  "bikeId": 1,
+  "hourCount": 3,
+  "isWeekend": false,
+  "needsHelmet": false
+}
+
+### POST /rentals: Денис, bikeId 3, 5 часов, выходной, со шлемом
+POST http://localhost:3000/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Денис",
+  "bikeId": 3,
+  "hourCount": 5,
+  "isWeekend": true,
+  "needsHelmet": true
+}
+
+### POST /rentals: пустое имя
+POST http://localhost:3000/rentals
+Content-Type: application/json
+
+{
+  "customerName": "",
+  "bikeId": 1,
+  "hourCount": 3,
+  "isWeekend": false,
+  "needsHelmet": false
+}
+
+### POST /rentals: hourCount "3" (строка)
+POST http://localhost:3000/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Иван",
+  "bikeId": 1,
+  "hourCount": "3",
+  "isWeekend": false,
+  "needsHelmet": false
+}
+
+### POST /rentals: bikeId 99
+POST http://localhost:3000/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Анна",
+  "bikeId": 99,
+  "hourCount": 3,
+  "isWeekend": false,
+  "needsHelmet": false
+}
+
+### GET /bikes?type=mountain
+GET http://localhost:3000/bikes?type=mountain
+
+### GET /rentals
+GET http://localhost:3000/rentals
+
+### GET /unknown
+GET http://localhost:3000/unknown
