@@ -8,9 +8,9 @@ function calculatePrice(bike, hours, isWeekend, needsHelmet) {
   let price = bike.pricePerHour * hours;
 
   if (hours >= 4) {
-    price *= 0.8; // скидка 20%
+    price *= 0.8; 
   } else if (hours >= 2) {
-    price *= 0.9; // скидка 10%
+    price *= 0.9; 
   }
 
   if (isWeekend) {

@@ -1,0 +1,168 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #222;
+  margin: 0;
+  background: #f4f4f4;
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+header {
+  background: #ffffff;
+  border-bottom: 1px solid #dddddd;
+  padding: 16px 0;
+}
+
+h1 {
+  color: #1b7a3d;
+  margin: 0 0 12px;
+}
+
+nav a {
+  display: inline-block;
+  margin-right: 16px;
+  padding: 6px 0;
+  color: #222222;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+section {
+  margin: 24px 0;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.bike-card {
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.bike-card--hit {
+  background: #fff7e0;
+  border-color: #e0b84c;
+}
+
+.bike-card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.bike-card h3 {
+  margin: 8px 0 4px;
+}
+
+.bike-card p {
+  margin: 4px 0;
+}
+
+.price {
+  color: #1b7a3d;
+  font-weight: bold;
+}
+
+.status-free {
+  color: #1b7a3d;
+}
+
+.status-busy {
+  color: #b03030;
+}
+
+form {
+  max-width: 400px;
+}
+
+.form-row {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font: inherit;
+}
+
+button {
+  background: #1b7a3d;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #146030;
+}
+
+footer {
+  padding: 16px 0 32px;
+  color: #666666;
+}
+
+@media (max-width: 600px) {
+  nav a {
+    display: inline-block;
+    margin: 0 12px 0 0;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  /* Выравниваем высоту картинок в карточках */
+.bike-card img {
+  height: 180px;
+  object-fit: contain;
+}
+
+/* Чтобы радиокнопки и галочка шлема не растягивались на 100% */
+.inline-options label,
+.inline-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 16px;
+  cursor: pointer;
+}
+
+.inline-options input,
+.inline-checkbox input {
+  width: auto;
+  margin: 0;
+}
+}

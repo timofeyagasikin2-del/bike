@@ -1,144 +1,127 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Прокат велосипедов «Педаль»</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
-    h1, h2 { color: #333; }
-    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
-    th { background: #f5f5f5; }
-    .price { font-weight: bold; color: #006600; }
-    .error { color: #b00020; }
-    form { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem; }
-    label { display: block; margin-bottom: 0.3rem; }
-    input, select { padding: 0.5rem; }
-    button { padding: 0.7rem 1.5rem; background: #006600; color: white; border: none; cursor: pointer; }
-    button:hover { background: #004d00; }
-    #result { margin-top: 1.5rem; }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <h1>Прокат велосипедов «Педаль»</h1>
-  <p>Выберите велосипед и оформите заявку прямо на сайте.</p>
+  <div class="wrap">
+    <header>
+      <h1>Прокат велосипедов «Педаль»</h1>
+      <nav>
+        <a href="#bikes">Велосипеды</a>
+        <a href="#rates">Тарифы</a>
+        <a href="#booking">Бронирование</a>
+      </nav>
+    </header>
 
-  <h2>Доступные велосипеды</h2>
-  <table id="bikes-table">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Название</th>
-        <th>Тип</th>
-        <th>Цена/час</th>
-        <th>Статус</th>
-      </tr>
-    </thead>
-    <tbody></tbody>
-  </table>
+    <main>
+      <section id="bikes">
+        <h2>Велосипеды</h2>
+        <div class="cards">
+          <article class="bike-card">
+            <img src="https://avatars.mds.yandex.net/i?id=f3a29552a3ea7bf84f0437d5a2fdb611_l-9152303-images-thumbs&n=13" alt="Городской Classic">
+            <h3>Городской Classic</h3>
+            <p>Тип: городской</p>
+            <p class="price">150 ₽/час</p>
+            <p class="status-free">свободен</p>
+          </article>
+          <article class="bike-card">
+            <img src="https://cdn.velostrana.ru/upload/models/velo/45737/schwinn-racer.jpg" alt="Городской Comfort">
+            <h3>Городской Comfort</h3>
+            <p>Тип: городской</p>
+            <p class="price">200 ₽/час</p>
+            <p class="status-busy">занят</p>
+          </article>
+          <article class="bike-card bike-card--hit">
+            <img src="https://avatars.mds.yandex.net/i?id=7ed800704560d599fa41ca9313584ce8_l-8320406-images-thumbs&n=13" alt="Горный Trail — хит проката">
+            <h3>Горный Trail <small>(хит проката)</small></h3>
+            <p>Тип: горный</p>
+            <p class="price">250 ₽/час</p>
+            <p class="status-free">свободен</p>
+          </article>
+          <article class="bike-card">
+            <img src="https://велоостров.рф/wp-content/uploads/2026/08/b45141fac9ab4134cb854ba558da5fdf.jpg" alt="Горный Pro">
+            <h3>Горный Pro</h3>
+            <p>Тип: горный</p>
+            <p class="price">350 ₽/час</p>
+            <p class="status-free">свободен</p>
+          </article>
+          <article class="bike-card">
+            <img src="https://main-cdn.sbermegamarket.ru/big1/hlr-system/ccs/199363/MjJMU0QtWlMtN1NfMzE5MTQ2NzA5/b0.jpg" alt="Детский Junior">
+            <h3>Детский Junior</h3>
+            <p>Тип: детский</p>
+            <p class="price">100 ₽/час</p>
+            <p class="status-busy">занят</p>
+          </article>
+          <article class="bike-card">
+            <img src="https://avatars.mds.yandex.net/i?id=59a45f2df7b0bf8af567b2e42e6033e9_l-5333398-images-thumbs&n=13" alt="Детский Mini">
+            <h3>Детский Mini</h3>
+            <p>Тип: детский</p>
+            <p class="price">80 ₽/час</p>
+            <p class="status-free">свободен</p>
+          </article>
+        </div>
+      </section>
 
-  <h2>Оформить заявку</h2>
-  <form id="rental-form">
-    <div>
-      <label for="customerName">Имя клиента (≥2 символа)</label>
-      <input type="text" id="customerName" required minlength="2" />
-    </div>
-    <div>
-      <label for="bikeId">Велосипед</label>
-      <select id="bikeId" required></select>
-    </div>
-    <div>
-      <label for="hourCount">Часы (1–8)</label>
-      <input type="number" id="hourCount" min="1" max="8" required />
-    </div>
-    <div>
-      <label for="isWeekend">Выходной (+100 ₽)</label>
-      <select id="isWeekend">
-        <option value="false">Будний</option>
-        <option value="true">Выходной</option>
-      </select>
-    </div>
-    <div>
-      <label for="needsHelmet">Шлем (+50 ₽)</label>
-      <select id="needsHelmet">
-        <option value="false">Нет</option>
-        <option value="true">Да</option>
-      </select>
-    </div>
-    <div style="grid-column: span 2;">
-      <button type="submit">Оформить заявку</button>
-    </div>
-  </form>
+      <section id="rates">
+        <h2>Тарифы</h2>
+        <ul>
+          <li>Прокат от 1 до 8 часов, только целое число часов.</li>
+          <li>1 час — без скидки; 2–3 часа — скидка 10%; от 4 часов — скидка 20%.</li>
+          <li>В субботу и воскресенье к стоимости проката добавляется 100 ₽ (после скидки).</li>
+          <li>Шлем: +50 ₽ к итогу.</li>
+        </ul>
+      </section>
 
-  <div id="result"></div>
+      <section id="booking">
+        <h2>Бронирование</h2>
+        <form action="#" method="get">
+          <div class="form-row">
+            <label for="name">Имя клиента</label>
+            <input type="text" id="name" name="name" minlength="2" required>
+          </div>
+          <div class="form-row">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone"
+                   pattern="(\+)?[0-9]{10,12}" required>
+          </div>
+          <div class="form-row">
+            <label for="type">Тип велосипеда</label>
+            <select id="type" name="type" required>
+              <option value="городской">городской</option>
+              <option value="горный">горный</option>
+              <option value="детский">детский</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="hours">Количество часов</label>
+            <input type="number" id="hours" name="hours" min="1" max="8" required>
+          </div>
+          <div class="form-row">
+            <span>День:</span>
+            <label><input type="radio" name="day" value="будни" checked> будни</label>
+            <label><input type="radio" name="day" value="выходной"> выходной</label>
+          </div>
+          <div class="form-row">
+            <label><input type="checkbox" name="helmet" value="да"> Нужен шлем</label>
+          </div>
+          <div class="form-row">
+            <label for="comment">Комментарий</label>
+            <textarea id="comment" name="comment" rows="3"></textarea>
+          </div>
+          <button type="submit">Отправить заявку</button>
+        </form>
+      </section>
+    </main>
 
-  <script>
-  async function loadBikes() {
-    const res = await fetch('/bikes');
-    const bikes = await res.json();
-    const tbody = document.querySelector('#bikes-table tbody');
-    const select = document.getElementById('bikeId');
-    tbody.innerHTML = '';
-    select.innerHTML = '<option disabled selected>Выберите велосипед</option>';
-
-    bikes.forEach(bike => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${bike.id}</td>
-        <td>${bike.name}</td>
-        <td>${bike.type}</td>
-        <td class="price">${bike.pricePerHour} ₽</td>
-        <td>${bike.isFree ? 'Свободен' : 'Занят'}</td>
-      `;
-      tbody.appendChild(tr);
-
-      const option = document.createElement('option');
-      option.value = bike.id;
-      option.textContent = `${bike.name} (${bike.isFree ? 'свободен' : 'занят'})`;
-      select.appendChild(option);
-    });
-  }
-
-  document.getElementById('rental-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const resultDiv = document.getElementById('result');
-    resultDiv.textContent = 'Отправка...';
-
-    const data = {
-      customerName: document.getElementById('customerName').value,
-      bikeId: Number(document.getElementById('bikeId').value),
-      hourCount: Number(document.getElementById('hourCount').value),
-      isWeekend: document.getElementById('isWeekend').value === 'true',
-      needsHelmet: document.getElementById('needsHelmet').value === 'true',
-    };
-
-    try {
-      const res = await fetch('/rentals', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      const body = await res.json();
-
-      if (!res.ok) {
-        resultDiv.innerHTML = `<p class="error">Ошибка: ${body.message || 'Неизвестная ошибка'}</p>`;
-        return;
-      }
-
-      resultDiv.innerHTML = `
-        <p>Заявка оформлена!</p>
-        <p>Клиент: ${body.customerName}</p>
-        <p>Велосипед: ${body.bikeName}</p>
-        <p>Часы: ${body.hourCount}</p>
-        <p class="price">Итого: ${body.totalPrice} ₽</p>
-      `;
-      loadBikes();
-    } catch (err) {
-      resultDiv.innerHTML = `<p class="error">Ошибка сети: ${err.message}</p>`;
-    }
-  });
-
-  loadBikes();
-</script>
+    <footer>
+      <p>Адрес: г. СПБ, Обычнаю улица, 1. Телефон: +7 999 656-00-00.</p>
+      <p>Часы работы: ежедневно с 9:00 до 20:00.</p>
+    </footer>
+  </div>
 </body>
 </html>

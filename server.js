@@ -12,18 +12,16 @@ const PORT = process.env.PORT || 3000;
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
 
-// Логирование запросов
 app.use((req, res, next) => {
   console.log(`${req.method} ${req.url}`);
   next();
 });
 
-// GET /
+
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// GET /bikes
 app.get('/bikes', (req, res) => {
   const type = req.query.type;
   let result = bikes;
@@ -33,20 +31,19 @@ app.get('/bikes', (req, res) => {
   res.json(result);
 });
 
-// GET /bikes/:id
 app.get('/bikes/:id', (req, res) => {
   const bike = bikes.find(b => b.id === Number(req.params.id));
   if (!bike) return res.status(404).json({ message: 'Велосипед не найден' });
   res.json(bike);
 });
 
-// GET /rentals
+
 app.get('/rentals', (req, res) => {
   const rentals = storage.loadRentals();
   res.json(rentals);
 });
 
-// POST /rentals
+
 app.post('/rentals', (req, res) => {
   const { customerName, bikeId, hourCount, isWeekend, needsHelmet } = req.body;
 
@@ -80,7 +77,6 @@ app.post('/rentals', (req, res) => {
     totalPrice,
   };
 
-  // Помечаем велосипед как занятый в памяти (для простоты)
   bike.isFree = false;
 
   rentals.push(newRental);
@@ -89,17 +85,16 @@ app.post('/rentals', (req, res) => {
   res.status(201).json(newRental);
 });
 
-// Обработчик 404
 app.use((req, res) => {
   res.status(404).json({ message: 'Маршрут не найден' });
 });
 
-// Обработчик ошибок
+
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ message: 'Ошибка сервера' });
 });
 
 app.listen(PORT, () => {
-  console.log(`Сервер Express запущен: http://localhost:\${PORT}`);
+  console.log(`Сервер Express запущен: http://localhost:${PORT}`);
 });
